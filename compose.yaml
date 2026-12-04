@@ -1,0 +1,11 @@
+services:
+  serveur:
+    build: ./serveur
+    environment:
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-animateur-tp}
+  client:
+    build: ./client
+    depends_on:
+      - serveur
+    ports:
+      - "3000:80"
